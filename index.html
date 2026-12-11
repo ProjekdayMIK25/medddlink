@@ -1,0 +1,318 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>MEDILINK – Sistem Informasi Rekam Medis</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Montserrat:wght@800;900&family=Open+Sans:wght@400;500;600;700;800&display=swap">
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+<!-- ================= LOGIN ================= -->
+<section id="page-login" class="page page-full" hidden>
+  <div class="wave wave-tl"></div><div class="wave wave-br"></div>
+  <form class="login-card" id="loginForm" novalidate>
+    <div class="logo-icon big" data-logo></div>
+    <h1 class="brand big">MEDILINK</h1>
+    <input class="field center" id="loginEmail" type="email" placeholder="Email" autocomplete="username">
+    <div class="pw-wrap">
+      <input class="field center" id="loginPass" type="password" placeholder="Password" autocomplete="current-password">
+      <button type="button" class="pw-eye" id="togglePw" aria-label="Tampilkan password">👁</button>
+    </div>
+    <p class="form-error" id="loginError" hidden></p>
+    <button class="btn-navy" type="submit">LOGIN</button>
+    <button type="button" class="link-small" id="forgotBtn">Forgot password?</button>
+  </form>
+  <p class="copyright">© 2026 MEDILINK – Sistem Informasi Rekam Medis RSUD</p>
+</section>
+
+<!-- ================= HALAMAN UTAMA ================= -->
+<section id="page-home" class="page page-full" hidden>
+  <div class="wave wave-tl"></div>
+  <div class="home-top">
+    <div class="logo-row"><div class="logo-icon" data-logo></div><span class="brand">MEDILINK</span></div>
+    <div class="profile" data-profile></div>
+  </div>
+  <p class="greet" id="greet"></p>
+  <div class="tiles">
+    <span class="tile t-rj disabled" aria-disabled="true" title="Halaman belum dapat diakses"><span class="ti"><svg viewBox="0 0 24 24"><circle cx="11" cy="7" r="4"/><path d="M3 21c0-4.4 3.6-8 8-8 1.6 0 3 .4 4.3 1.2L11 18.5V21H3z"/><path d="M13 21v-2l6-6 2 2-6 6h-2z"/></svg></span>PENDAFTARAN<br>RAWAT JALAN</span>
+    <span class="tile t-ri disabled" aria-disabled="true" title="Halaman belum dapat diakses"><span class="ti"><svg viewBox="0 0 24 24"><path d="M2 6h2v7h8V9h7a3 3 0 0 1 3 3v7h-2v-2H4v2H2z"/><circle cx="7.5" cy="10.5" r="2"/></svg></span>PENDAFTARAN<br>RAWAT INAP</span>
+    <span class="tile t-skm disabled" aria-disabled="true" title="Halaman belum dapat diakses"><span class="ti"><svg viewBox="0 0 24 24"><path d="M9 2h6v3H9z"/><path d="M5 4h3v2h8V4h3v18H5zM8 10h1.5v1.5H8zm3 0h5v1.5h-5zm-3 4h1.5v1.5H8zm3 0h5v1.5h-5zm-3 4h1.5v1.5H8zm3 0h5v1.5h-5z" fill-rule="evenodd"/></svg></span>SKM</span>
+    <a class="tile t-rme" href="#rme"><span class="ti"><svg viewBox="0 0 24 24"><path d="M2 5h7l2 2h11v3H2z"/><path d="M2 11h20l-1.5 9h-17z"/></svg></span>RME</a>
+    <a class="tile t-lap" href="#laporan"><span class="ti"><svg viewBox="0 0 24 24"><path d="M5 3h10l4 4v14H5zM8 9h8v1.5H8zm0 3.5h8V14H8zm0 3.5h5v1.5H8z" fill-rule="evenodd"/></svg></span>LAPORAN</a>
+    <a class="tile t-mutu" href="#mutu"><span class="ti"><svg viewBox="0 0 24 24"><path d="M12 2l9 4v6c0 5-3.8 9.4-9 10-5.2-.6-9-5-9-10V6zm-1.2 13.2l6-6-1.4-1.4-4.6 4.6-2.2-2.2-1.4 1.4z" fill-rule="evenodd"/></svg></span>MUTU &amp;<br>AKREDITASI</a>
+    <span class="tile t-far disabled" aria-disabled="true" title="Halaman belum dapat diakses"><span class="ti"><svg viewBox="0 0 24 24"><path d="M8 2h8v3H8z"/><path d="M6 6h12v16H6zm5 5v2.5H8.5v2H11V18h2v-2.5h2.5v-2H13V11z" fill-rule="evenodd"/></svg></span>FARMASI</span>
+  </div>
+  <button class="logout-btn" data-logout><span>⇥</span>LOGOUT</button>
+</section>
+
+<!-- ================= SHELL (halaman dengan sidebar) ================= -->
+<div id="shell" hidden>
+  <aside class="sidebar">
+    <div class="logo-row"><div class="logo-icon" data-logo></div><span class="brand">MEDILINK</span></div>
+    <nav class="side-nav" id="sideNav">
+      <a href="#home">Halaman Utama</a>
+      <a class="disabled" aria-disabled="true" tabindex="-1" title="Halaman belum dapat diakses">Pendaftaran Rawat Jalan</a>
+      <a class="disabled" aria-disabled="true" tabindex="-1" title="Halaman belum dapat diakses">Pendaftaran Rawat Inap</a>
+      <a class="disabled" aria-disabled="true" tabindex="-1" title="Halaman belum dapat diakses">SKM</a>
+      <div class="nav-group" data-group="rme">
+        <div class="nav-parent"><a href="#rme" data-nav="rme">RME</a><button type="button" class="nav-tog" aria-label="Buka submenu RME" aria-expanded="false">▾</button></div>
+        <div class="sub-nav"><a href="#kelengkapan-rm" data-nav="kelengkapan">Kelengkapan RM</a><a href="#ketepatan-rm" data-nav="ketepatan">Ketepatan Waktu RM</a></div>
+      </div>
+      <div class="nav-group" data-group="laporan">
+        <div class="nav-parent"><a href="#laporan" data-nav="laporan">Laporan</a><button type="button" class="nav-tog" aria-label="Buka submenu Laporan" aria-expanded="false">▾</button></div>
+        <div class="sub-nav"><a href="#statistik" data-nav="statistik">Statistik Pelayanan</a><a href="#peta" data-nav="peta">Peta Sebaran Pasien</a></div>
+      </div>
+      <a href="#mutu" data-nav="mutu">Mutu &amp; Akreditasi</a>
+      <a class="disabled" aria-disabled="true" tabindex="-1" title="Halaman belum dapat diakses">Farmasi</a>
+    </nav>
+    <div class="side-bottom">
+      <button class="logout-btn static" data-logout><span>⇥</span>LOGOUT</button>
+      <button class="logout-btn static" id="backBtn"><span>←</span>KEMBALI</button>
+    </div>
+  </aside>
+
+  <main class="main">
+    <div class="topbar">
+      <h1 id="pageTitle">REKAM MEDIS ELEKTRONIK</h1>
+      <div class="profile" data-profile></div>
+    </div>
+
+    <!-- ---------- RME: daftar ---------- -->
+    <section id="page-rme" class="page" hidden>
+      <div class="card">
+        <h3>Daftar Pasien dan Kunjungan</h3>
+        <div class="filters">
+          <label>Nama pasien / No. RM<input class="field" id="fNama" placeholder="Cari Nama / No. RM..."></label>
+          <label>Poli<select class="field" id="fPoli"><option value="">Semua poli</option></select></label>
+          <label>Jenis Kasus<select class="field" id="fKasus"><option value="">Semua kasus</option></select></label>
+          <label>Status Kelengkapan<select class="field" id="fStatus"><option value="">Semua status</option><option>Lengkap</option><option>Belum Lengkap</option></select></label>
+        </div>
+        <div class="f-picker"><div id="fTgl"></div></div>
+        <button class="btn-pill" id="fReset">Reset filter</button>
+      </div>
+      <div class="card">
+        <div class="tbl"><table>
+          <thead><tr><th>No. RM</th><th>Nama</th><th>Umur</th><th>Poli</th><th>Jenis Kasus</th><th>Tanggal Kunjungan</th><th>Kelengkapan</th><th>Lihat Detail</th></tr></thead>
+          <tbody id="rmeBody"></tbody>
+        </table></div>
+      </div>
+    </section>
+
+    <!-- ---------- RME: detail ---------- -->
+    <section id="page-rme-detail" class="page" hidden>
+      <div class="detail-grid" id="detailGrid"></div>
+    </section>
+
+    <!-- ---------- RME: Kelengkapan RM ---------- -->
+    <section id="page-kelengkapan" class="page" hidden>
+      <div class="cc-grid" id="kelGrid"></div>
+    </section>
+
+    <!-- ---------- RME: Ketepatan RM ---------- -->
+    <section id="page-ketepatan" class="page" hidden>
+      <div class="cc-grid" id="tepatGrid"></div>
+      <div class="card">
+        <h3>Ketepatan Waktu Pengisian RM per Pasien</h3>
+        <div class="tbl"><table>
+          <thead><tr><th>No. RM</th><th>Nama</th><th>Poli</th><th>Waktu Pelayanan</th><th>RM Selesai Diisi</th><th>Selisih</th><th>Status</th></tr></thead>
+          <tbody id="tepatBody"></tbody></table></div>
+      </div>
+    </section>
+
+    <!-- ---------- LAPORAN (grafik) ---------- -->
+    <section id="page-laporan" class="page" hidden>
+      <div class="cc-grid" id="lapGrid"></div>
+    </section>
+
+    <!-- ---------- PETA ---------- -->
+    <section id="page-peta" class="page" hidden>
+      <div class="card peta-pick">
+        <b>Peta Sebaran Pasien</b>
+        <div class="peta-filters">
+          <select class="field pill-select" id="petaKat" aria-label="Kategori pasien">
+            <option value="semua">📍 Semua Pasien</option>
+            <option value="keb">📍 Pasien Kebidanan</option>
+            <option value="isk" selected>📍 Pasien Infeksi Saluran Kemih</option>
+            <option value="dbd">📍 Pasien DBD</option>
+          </select>
+          <select class="field pill-select" id="petaBulan" aria-label="Bulan"></select>
+        </div>
+      </div>
+      <div class="peta-grid">
+        <div class="card"><div id="map"></div></div>
+        <div class="card">
+          <h4>Sebaran per Kecamatan</h4>
+          <div class="cbox tall"><canvas id="chKec"></canvas></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ---------- STATISTIK PELAYANAN ---------- -->
+    <section id="page-statistik" class="page" hidden>
+      <div class="card">
+        <div class="row-btns" style="margin-bottom:10px"><h3 style="margin:0">Statistik Pelayanan</h3><span class="spacer"></span>
+          <label class="inl">Bulan<select class="field pill-select" id="stBulan" style="width:auto"></select></label></div>
+        <div class="bj-cards" id="bjCards"></div>
+        <details class="calc" open>
+          <summary>Kalkulator Barber-Johnson (data sensus harian rawat inap)</summary>
+          <div class="calc-grid">
+            <label>Jumlah tempat tidur (TT)<input class="field" type="number" id="bjTT" value="220"></label>
+            <label>Periode (hari)<input class="field" type="number" id="bjT" value="31"></label>
+            <label>Hari perawatan (HP)<input class="field" type="number" id="bjHP" value="5347"></label>
+            <label>Pasien keluar hidup + mati (D)<input class="field" type="number" id="bjD" value="968"></label>
+            <label>Lama dirawat pasien keluar (hari)<input class="field" type="number" id="bjLD" value="4937"></label>
+            <label>Pasien mati seluruhnya<input class="field" type="number" id="bjMati" value="30"></label>
+            <label>Pasien mati ≥ 48 jam<input class="field" type="number" id="bjMati48" value="17"></label>
+            <label>Kelahiran hidup<input class="field" type="number" id="bjKH" value="163"></label>
+            <label>Kematian ibu<input class="field" type="number" id="bjMI" value="0"></label>
+            <label>Kematian bayi (&lt; 1 tahun)<input class="field" type="number" id="bjMB" value="2"></label>
+          </div>
+        </details>
+      </div>
+      <div class="card">
+        <h3 id="stTrenJudul" style="margin-bottom:2px">Grafik Tiap Indikator</h3>
+        <div class="st-charts" id="stCharts"></div>
+      </div>
+      <div class="card">
+        <div class="row-btns" style="margin-bottom:6px"><h3 style="margin:0" id="bjJudul">Diagram Barber-Johnson</h3><span class="spacer"></span>
+          <label class="inl">Tahun<select class="field pill-select" id="bjTahun" style="width:auto"></select></label></div>
+        <div class="cbox bjbox"><canvas id="chBJ"></canvas></div>
+        <div class="bj-legend" id="bjLegend"></div>
+      </div>
+    </section>
+
+    <!-- ---------- MUTU & AKREDITASI (kartu navigasi) ---------- -->
+    <section id="page-mutu" class="page" hidden>
+      <div class="nav-cards">
+        <a class="nav-card" href="#audit">
+          <span class="nc-ico" aria-hidden="true">📋</span>
+          <h3>Audit Digital</h3>
+          <span class="btn-navy sm">Buka Audit Digital ›</span>
+        </a>
+        <a class="nav-card" href="#insiden">
+          <span class="nc-ico" aria-hidden="true">⚠️</span>
+          <h3>Insiden &amp; Register Risiko</h3>
+          <span class="btn-navy sm">Buka Insiden &amp; Register Risiko ›</span>
+        </a>
+      </div>
+    </section>
+
+    <!-- ---------- AUDIT DIGITAL ---------- -->
+    <section id="page-audit" class="page" hidden>
+      <div class="row-btns">
+        <a class="link-detail" href="#mutu">‹ Mutu &amp; Akreditasi</a><span class="spacer"></span>
+        <button class="btn-navy sm" id="openAudit">+ Audit RM Baru</button>
+        <button class="btn-pill" id="printAudit">🖨 Cetak / PDF</button>
+        <button class="btn-pill" id="exportAudit">⭳ Ekspor Excel</button>
+      </div>
+      <div class="card">
+        <h3 class="ctr">CEK LIST ANALISIS KUANTITATIF</h3>
+        <div class="audit-head">
+          <label>Kasus<select class="field" id="aKasusSel"></select></label>
+          <label>Tanggal audit<input class="field" type="date" id="aTglSel"></label>
+          <label>Auditor<input class="field" id="aAuditor"></label>
+        </div>
+        <p class="print-only" id="auditMeta"></p>
+        <div class="tbl"><table class="audit-tbl" id="auditTbl"></table></div>
+      </div>
+      <div class="card">
+        <h3>VISUALISASI</h3>
+        <div class="grid2" id="auditCharts">
+          <div><h4>Identifikasi Kelengkapan Isi Rekam Medis</h4><div class="cbox"><canvas id="chAudA"></canvas></div></div>
+          <div><h4>Kelengkapan Laporan Penting</h4><div class="cbox"><canvas id="chAudB"></canvas></div></div>
+          <div><h4>Kelengkapan Autentikasi</h4><div class="cbox"><canvas id="chAudC"></canvas></div></div>
+          <div><h4>Pendokumentasian yang Benar</h4><div class="cbox"><canvas id="chAudD"></canvas></div></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ---------- INSIDEN & REGISTER RISIKO ---------- -->
+    <section id="page-insiden" class="page" hidden>
+      <div class="row-btns">
+        <a class="link-detail" href="#mutu">‹ Mutu &amp; Akreditasi</a><span class="spacer"></span>
+        <button class="btn-pill" id="printInsiden">🖨 Cetak / PDF</button>
+        <button class="btn-pill" id="exportInsiden">⭳ Ekspor Excel</button>
+      </div>
+      <div class="card">
+        <div class="grid2">
+          <div><h4>Insiden Terkait Dokumentasi</h4><div class="cbox"><canvas id="chIkp"></canvas></div></div>
+          <div><h4>Matriks Risiko 5×5</h4><p class="sub">Kemungkinan (K) × Dampak (D); angka = jumlah risiko</p><div class="matrix" id="matrix"></div>
+            <div class="legend"><span><i class="lv-low"></i>Rendah</span><span><i class="lv-mid"></i>Sedang</span><span><i class="lv-high"></i>Tinggi</span><span><i class="lv-ext"></i>Ekstrem</span></div></div>
+        </div>
+        <div class="row-btns" style="margin-top:16px"><h4 style="margin:0">Register Risiko</h4><span class="spacer"></span><button class="btn-navy sm noprint" id="openRisk">+ Tambah Risiko</button></div>
+        <div class="tbl"><table>
+          <thead><tr><th>Kode</th><th>Risiko</th><th>Unit</th><th class="r">K</th><th class="r">D</th><th>Skor</th><th>Pengendalian</th><th>PJ</th></tr></thead>
+          <tbody id="riskBody"></tbody></table></div>
+      </div>
+    </section>
+
+    <!-- ---------- PENDAFTARAN (RJ & RI) ---------- -->
+    <section id="page-daftar" class="page" hidden>
+      <form class="card form-grid" id="daftarForm">
+        <h3 class="span2" id="daftarTitle">Formulir Pendaftaran</h3>
+        <label>Nama pasien<input class="field" id="dNama" required></label>
+        <label>Tanggal lahir<input class="field" type="date" id="dLahir" required></label>
+        <label>Jenis kelamin<select class="field" id="dJK"><option>Perempuan</option><option>Laki-laki</option></select></label>
+        <label>Pembayaran<select class="field" id="dBayar"><option>BPJS</option><option>Umum</option><option>Asuransi lain</option></select></label>
+        <label>Poli / Ruang<select class="field" id="dPoli"></select></label>
+        <label>Jenis kasus<select class="field" id="dKasus"><option>Umum</option><option>Kebidanan</option><option>Perinatal</option><option>Kelainan Kongenital</option></select></label>
+        <label>Tanggal kunjungan<input class="field" type="date" id="dTgl" required></label>
+        <label>Kecamatan domisili<select class="field" id="dKec"></select></label>
+        <label class="span2">Keluhan utama<input class="field" id="dKeluhan"></label>
+        <p class="form-error span2" id="daftarError" hidden></p>
+        <div class="span2 row-btns"><span class="spacer"></span><button class="btn-navy" type="submit">SIMPAN PENDAFTARAN</button></div>
+      </form>
+    </section>
+
+    <!-- ---------- SKM ---------- -->
+    <section id="page-skm" class="page" hidden>
+      <div class="kpi-row" id="skmKpi"></div>
+      <div class="card">
+        <h3>Daftar Permohonan Surat Keterangan Medis</h3>
+        <div class="filters">
+          <label>Nama pasien / No. RM / No. Surat<input class="field" id="sCari" placeholder="Cari..."></label>
+          <label>Jenis Surat<select class="field" id="sJenis"><option value="">Semua jenis</option></select></label>
+          <label>Status<select class="field" id="sStatus"><option value="">Semua status</option><option>Diajukan</option><option>Diverifikasi</option><option>Ditandatangani</option><option>Diserahkan</option></select></label>
+        </div>
+        <div class="row-btns"><button class="btn-pill" id="sReset">Reset filter</button><span class="spacer"></span><button class="btn-navy sm" id="openSurat">+ Buat Permohonan Surat</button></div>
+      </div>
+      <div class="card"><div class="tbl"><table>
+        <thead><tr><th>No. Surat</th><th>Tgl Permohonan</th><th>No. RM</th><th>Nama</th><th>Jenis Surat</th><th>Dokter</th><th>Status</th><th>Aksi</th></tr></thead>
+        <tbody id="skmBody"></tbody></table></div>
+        <p class="sub" style="margin-top:10px">Alur: Diajukan → Diverifikasi petugas rekam medis (kelengkapan RM dicek) → Ditandatangani dokter → Diserahkan ke pasien/keluarga.</p>
+      </div>
+    </section>
+
+    <!-- ---------- FARMASI ---------- -->
+    <section id="page-farmasi" class="page" hidden>
+      <div class="card"><div class="tbl"><table>
+        <thead><tr><th>Tanggal</th><th>No. RM</th><th>Pasien</th><th>Dokter</th><th>Obat</th><th>Dosis</th><th>Status</th><th>Aksi</th></tr></thead>
+        <tbody id="farBody"></tbody></table></div></div>
+    </section>
+  </main>
+</div>
+
+<!-- ================= MODAL ================= -->
+<div class="modal" id="modal" hidden>
+  <div class="modal-box" role="dialog" aria-modal="true">
+    <button class="modal-x" id="modalX" aria-label="Tutup">×</button>
+    <div id="modalBody"></div>
+  </div>
+</div>
+<div class="toast" id="toast" hidden></div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.min.js"></script>
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+<script src="js/data.js"></script>
+<script src="js/sim.js"></script>
+<script src="js/picker.js"></script>
+<script src="js/app.js"></script>
+<script src="js/laporan.js"></script>
+<script src="js/mutu.js"></script>
+<script src="js/boot.js"></script>
+</body>
+</html>
